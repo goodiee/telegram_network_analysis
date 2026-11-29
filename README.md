@@ -79,7 +79,7 @@ python scripts/compare_samples.py
 
 ## Limitations
 
-The sample favors connected channels near a central seed and is not representative of all Telegram channels. Language and topic labels are incomplete. Associations do not establish causality. Stability was evaluated on a single network.
+The sample favors connected channels near a central seed and is not representative of the entire Telegram network. Language labels are available for 77 of 80 channels, while topic labels are available for 56 channels. The observed associations do not imply causality. Community detection stability was evaluated on the selected network.
 
 ## Data source
 
