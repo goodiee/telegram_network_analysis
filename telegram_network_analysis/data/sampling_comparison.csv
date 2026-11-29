@@ -1,0 +1,4 @@
+﻿method,nodes,edges,forwarding_events,density,components,largest_component,isolates,mean_degree,median_subscribers,median_activity,language_coverage,topic_coverage,distinct_language_labels,distinct_topic_labels
+single_seed_bfs,80,409,8672,0.06471518987341772,1,80,0,10.225,1281.5,8631.0,0.9625,0.7,5,6
+multi_seed_bfs,80,115,10854,0.01819620253164557,4,20,0,2.875,2270.0,3528.0,0.6125,0.3125,7,5
+random_sampling,80,2,5,0.00031645569620253165,78,2,76,0.05,693.0,1993.0,0.8125,0.15,11,6
