@@ -1,0 +1,6 @@
+metric,value
+reciprocity,0.1466992665036675
+average_clustering_unweighted,0.5889934694176234
+diameter_undirected,2.0
+average_path_length_undirected,1.8800632911392405
+degree_assortativity_undirected,-0.26597581618207145
