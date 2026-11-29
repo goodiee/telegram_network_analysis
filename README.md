@@ -1,9 +1,5 @@
 # Hidden Information Communities in Telegram
 
-A Network Analysis of Channel Interactions
-
-Maksym Bondar, Vytautas Magnus University, 2026
-
 ## Overview
 
 This project investigates how Telegram channels form information communities through message forwarding. The analysis uses a historical TGDataset archive containing 15,979 channels and 112,196 distinct internal directed edges. The selected network contains 80 channels, 409 directed edges and 8,672 forwarding events.
