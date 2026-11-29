@@ -104,10 +104,6 @@ An interactive HTML visualization is included to explore Telegram channels and t
 - Channel selection displays subscribers, language, topic and PageRank.
 - Community filtering allows individual communities to be explored.
 
-[Interactive network visualization](results/figures/interactive_network.html)
-
-Open the HTML file in a web browser.
-
 ## Repository Structure
 
 ```text
@@ -208,15 +204,7 @@ Language labels are available for 77 of 80 channels, while topic labels are avai
 
 The observed associations do not establish causality. Community stability was evaluated on the selected network.
 
-## Project Documentation
-
-- [Project proposal](reports/proposal.pdf)
-- [Final research report](reports/final_report.pdf)
-- [Jupyter Notebook](network_analysis.ipynb)
-
 ## Data Source
-
-TGDataset, Sapienza University of Rome.
 
 - Dataset: https://doi.org/10.5281/zenodo.7640712
 - Source repository: https://github.com/SystemsLab-Sapienza/TGDataset
