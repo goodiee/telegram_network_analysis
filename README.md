@@ -6,7 +6,9 @@ This project investigates how Telegram channels form information communities thr
 
 ## Methods
 
-Three sampling strategies were compared before selecting the connected single seed BFS sample. Network centrality, weighted Louvain, Spearman correlation, K means, PCA and t-SNE were used for the main analysis. Community validation includes label permutation tests, 100 Louvain runs and a comparison of weighted and unweighted networks.
+Three sampling strategies were compared before selecting the connected single-seed BFS sample. Network centrality, weighted Louvain community detection, Spearman correlation, K-means clustering, PCA and t-SNE were used for the main analysis.
+
+Additional experiments include language and topic permutation tests, community detection stability across 100 different random seeds, and a comparison of weighted and unweighted Louvain partitions.
 
 ## Results
 
@@ -15,13 +17,17 @@ Three sampling strategies were compared before selecting the connected single se
 | Louvain communities | 8 |
 | Modularity | 0.4117 |
 | Language NMI | 0.4633 |
+| Language permutation test p-value | 0.0002 |
 | Topic NMI | 0.2725 |
+| Topic permutation test p-value | 0.0010 |
 | Mean pairwise stability ARI | 0.8278 |
-| Weighted versus unweighted ARI | 0.2961 |
-| K means clusters | 4 |
+| Weighted versus unweighted partition ARI | 0.2961 |
+| K-means clusters | 4 |
 | Community versus cluster ARI | 0.0075 |
 
-Language and topic were associated with community membership in permutation tests. Numerical channel attributes alone did not reproduce the network communities under the selected clustering method.
+Language and topic showed statistically significant associations with community membership. Community detection demonstrated relatively high stability across different random seeds. Forwarding frequency influenced the resulting community structure.
+
+Numerical channel attributes alone did not reproduce the network communities under the selected clustering method.
 
 ## Repository structure
 
@@ -70,7 +76,7 @@ To repeat the community validation after running the notebook:
 python scripts/validate_communities.py .
 ```
 
-To regenerate the processed archive, obtain TGDataset_4.tar.gz and the upstream label mapping files.
+To regenerate the processed archive, obtain `TGDataset_4.tar.gz` and the original label mapping files.
 
 ```bash
 python scripts/extract_network.py --archive "path/to/TGDataset_4.tar.gz" --labels "path/to/labeled_data"
@@ -87,4 +93,4 @@ TGDataset: https://doi.org/10.5281/zenodo.7640712
 
 Source repository: https://github.com/SystemsLab-Sapienza/TGDataset
 
-Review the upstream data redistribution conditions before publishing the processed data. The original archive is not included.
+The original archive is not included. Use and redistribution of the processed data are subject to the original dataset conditions.
