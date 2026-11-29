@@ -7,6 +7,8 @@ A Network Analysis of Channel Interactions
 
 This project investigates how Telegram channels form information communities through message forwarding. The study examines network structure, channel centrality, community formation and the relationship between network communities and channel attributes.
 
+TGDataset was selected because it contains real message forwarding relationships between Telegram channels, allowing information communities to be studied through observed interactions. It also provides channel attributes and language and topic labels for additional analysis.
+
 The analysis is based on a historical TGDataset archive containing 15,979 channels and 112,196 distinct internal directed edges.
 
 The selected network contains:
@@ -23,6 +25,8 @@ Three sampling strategies were compared before selecting the final network:
 - Single-seed breadth-first search (BFS)
 - Multi-seed breadth-first search (BFS)
 - Random sampling
+
+Single-seed BFS was selected because it produced a connected network with sufficient forwarding relationships for structural analysis. The selection was based on network properties rather than community detection results.
 
 The analysis includes:
 
@@ -41,7 +45,17 @@ The analysis includes:
 - Community stability analysis across 100 random seeds
 - Weighted and unweighted network comparison
 
+All numerical experiments, results and interpretations are presented in `network_analysis.ipynb`.
+
 ## Results
+
+### Sampling Comparison
+
+| Method | Nodes | Edges | Components |
+| --- | ---: | ---: | ---: |
+| Single-seed BFS | 80 | 409 | 1 |
+| Multi-seed BFS | 80 | 115 | 4 |
+| Random sampling | 80 | 2 | 78 |
 
 ### Network Properties
 
@@ -66,7 +80,7 @@ The analysis includes:
 | Greedy Modularity | 6 | 0.4021 | 0.7264 |
 | Label Propagation | 7 | 0.3473 | 0.3582 |
 
-Louvain achieved the highest modularity among the three evaluated algorithms.
+Louvain achieved the highest modularity among the three evaluated algorithms on the selected weighted network.
 
 ### Community Validation
 
@@ -80,6 +94,8 @@ Louvain achieved the highest modularity among the three evaluated algorithms.
 | Weighted vs. unweighted ARI | 0.2961 |
 
 The detected communities showed statistically significant associations with language and topic. Repeated Louvain runs demonstrated relatively stable community partitions on the selected network.
+
+The comparison between weighted and unweighted networks showed that forwarding frequency influences the detected community structure.
 
 ### Attribute-Based Clustering
 
@@ -104,6 +120,12 @@ An interactive HTML visualization is included to explore Telegram channels and t
 - Channel selection displays subscribers, language, topic and PageRank.
 - Community filtering allows individual communities to be explored.
 
+The visualization is available at:
+
+`results/figures/interactive_network.html`
+
+Open the HTML file in a web browser to explore the network.
+
 ## Repository Structure
 
 ```text
@@ -118,8 +140,6 @@ telegram_network_analysis/
     scripts/
         extract_network.py
         compare_samples.py
-        validate_communities.py
-        compare_communities.py
         visualize_network.py
 
     results/
@@ -130,7 +150,7 @@ telegram_network_analysis/
 
     reports/
         proposal.pdf
-        final_report.pdf
+        Telegram_Report_Maksym_Bondar.pdf
 
     network_analysis.ipynb
     requirements.txt
@@ -163,24 +183,14 @@ python -m jupyter notebook
 
 Open `network_analysis.ipynb` and run all cells.
 
-The processed datasets are included in the repository. The original Telegram archive is not required to reproduce the main analysis.
+The notebook contains the main network analysis, community detection, attribute-based clustering, dimensionality reduction and additional validation experiments.
+
+The processed datasets are included in the repository. The original Telegram archive is not required to reproduce the analysis.
 
 To reproduce the sampling comparison:
 
 ```bash
 python scripts/compare_samples.py
-```
-
-To reproduce the community validation experiments:
-
-```bash
-python scripts/validate_communities.py .
-```
-
-To compare community detection algorithms and calculate network properties:
-
-```bash
-python scripts/compare_communities.py
 ```
 
 To generate the interactive network visualization:
@@ -198,11 +208,13 @@ python scripts/compare_samples.py
 
 ## Limitations
 
-The selected network favors connected channels located near a central seed and is not representative of the entire Telegram network.
+The analysis uses a single historical TGDataset archive rather than the complete Telegram dataset.
+
+The selected network favors connected channels located near a high-degree seed and is not representative of the entire Telegram network. This selection may influence network density, centrality measures, community structure and attribute associations.
 
 Language labels are available for 77 of 80 channels, while topic labels are available for 56 channels.
 
-The observed associations do not establish causality. Community stability was evaluated on the selected network.
+The observed associations do not establish causality. Community stability was evaluated on the selected network rather than across different network samples.
 
 ## Data Source
 
